@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Search Pro</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./search.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="./">⌘ &nbsp; GitHub Search Pro</a><label class="theme">主题 <select id="theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div></header>
+<main class="wrap">
+<h1>找到你需要的 GitHub 仓库</h1>
+<p class="intro">组合搜索条件，实时生成 GitHub 查询。</p>
+<div class="layout">
+<section class="panel">
+<form id="filters">
+<div class="section-head"><h2>搜索条件</h2><button id="reset" type="button">重置</button></div>
+<label>关键词<input name="keywords" placeholder="例如 web framework"></label>
+<label class="check"><input name="exact" type="checkbox">精确匹配短语</label>
+<div class="grid">
+<label>语言<input name="language" list="languages" placeholder="不限"></label>
+<label>许可证<input name="license" list="licenses" placeholder="不限"></label>
+<label>Topics<input name="topics" placeholder="例如 cli, terminal"></label>
+<label>排序<select name="sort" id="sort"></select></label>
+</div>
+<fieldset><legend>匹配范围</legend><div id="scopes" class="row"></div></fieldset>
+<div class="grid" id="ranges"></div>
+<div class="grid">
+<label>用户名<input name="user" placeholder="例如 octocat"></label>
+<label>组织<input name="org" placeholder="例如 github"></label>
+<label>指定仓库<input name="repo" placeholder="owner/repo"></label>
+<label>其他限定符<input name="extra" placeholder="例如 is:public"></label>
+</div>
+<div class="row flags"><label class="check"><input type="checkbox" name="excludeArchived">排除归档仓库</label><label class="check"><input type="checkbox" name="excludeFork">排除 Fork</label></div>
+</form>
+</section>
+<aside>
+<section class="panel query"><h2>实时查询</h2><pre id="preview" tabindex="0"></pre><div class="row"><a id="search" class="primary" role="button" target="_blank" rel="noopener noreferrer">在 GitHub 搜索 ↗</a><button id="copy">复制</button><button id="favorite">收藏</button></div><p id="status" role="status"></p></section>
+<section class="panel"><div class="section-head"><h2>Topics</h2><a href="https://github.com/topics" target="_blank" rel="noopener noreferrer">浏览全部 ↗</a></div><div id="topics" class="row"></div></section>
+<section class="panel"><h2>搜索模板</h2><div id="templates" class="row"></div><form id="template-form" class="row inline"><input id="template-name" required maxlength="80" aria-label="模板名称" placeholder="模板名称"><button>保存模板</button></form><ul id="saved"></ul></section>
+<section class="panel"><h2>收藏</h2><ul id="favorites"></ul><h2>搜索历史</h2><ul id="history"></ul></section>
+<section class="panel"><h2>配置备份</h2><div class="row"><button id="export">导出 JSON</button><button id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+</aside>
+</div>
+</main>
+<datalist id="languages"></datalist><datalist id="licenses"></datalist>
+</body>
+</html>
